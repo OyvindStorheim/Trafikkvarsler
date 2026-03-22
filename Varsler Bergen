@@ -1,0 +1,28 @@
+import fetch from "node-fetch";
+
+const KEYWORDS = [
+  "stengt",
+  "stenging",
+  "innstilt",
+  "kansellert",
+  "stengt vei",
+  "ferje innstilt"
+];
+
+async function checkTraffic() {
+  const res = await fetch("https://www.vegvesen.no/trafikk");
+  const text = await res.text();
+
+  const found = KEYWORDS.some(word =>
+    text.toLowerCase().includes(word)
+  );
+
+  if (found) {
+    console.log("ALERT: Avvik funnet!");
+    // her kan vi sende varsel
+  } else {
+    console.log("OK - ingen avvik");
+  }
+}
+
+checkTraffic();
